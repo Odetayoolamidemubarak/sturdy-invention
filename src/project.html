@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTrack - Environmental Monitoring System | Project Defense</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c7873;
+            --secondary: #6fb98f;
+            --accent: #f6f6e8;
+            --dark: #2c3e50;
+            --light: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            scroll-behavior: smooth;
+        }
+        
+        .navbar {
+            background-color: var(--primary);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(44, 120, 115, 0.8), rgba(44, 120, 115, 0.9)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%232c7873"/><path d="M0 0L100 100" stroke="%236fb98f" stroke-width="2"/><path d="M100 0L0 100" stroke="%236fb98f" stroke-width="2"/></svg>');
+            color: white;
+            padding: 100px 0;
+            margin-top: 56px;
+        }
+        
+        .section-title {
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+        
+        .feature-card {
+            border: none;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            height: 100%;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .tech-icon {
+            font-size: 2.5rem;
+            margin: 10px;
+            color: var(--primary);
+        }
+        
+        .system-architecture {
+            background-color: var(--accent);
+            padding: 60px 0;
+        }
+        
+        .result-metric {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .conclusion-section {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 80px 0;
+        }
+        
+        .footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 40px 0;
+        }
+        
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            width: 4px;
+            height: 100%;
+            background-color: var(--secondary);
+            transform: translateX(-50%);
+        }
+        
+        .timeline-item {
+            margin-bottom: 40px;
+            position: relative;
+            width: 50%;
+            padding-right: 30px;
+            box-sizing: border-box;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            padding-left: 30px;
+            padding-right: 0;
+        }
+        
+        .timeline-content {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .demo-image {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        
+        .reference-card {
+            border-left: 4px solid var(--secondary);
+            padding-left: 15px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-leaf me-2"></i>EcoTrack
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#introduction">Introduction</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#problem">Problem Statement</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#objectives">Objectives</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#methodology">Methodology</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#results">Results</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#conclusion">Conclusion</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container text-center">
+            <h1 class="display-3 fw-bold mb-4">EcoTrack: Environmental Monitoring System</h1>
+            <p class="lead mb-4">A comprehensive IoT-based solution for real-time environmental monitoring and analysis</p>
+            <a href="#introduction" class="btn btn-light btn-lg px-4 py-2 mt-3">Explore Project</a>
+        </div>
+    </section>
+
+    <!-- Introduction Section -->
+    <section id="introduction" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Introduction</h2>
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <p class="lead">EcoTrack is an innovative environmental monitoring system designed to track, analyze, and report on various environmental parameters in real-time.</p>
+                    <p>With the increasing concerns about climate change and environmental degradation, there is a growing need for accurate, real-time environmental data collection and analysis systems. EcoTrack addresses this need by providing a comprehensive solution that combines IoT sensors, cloud computing, and data analytics.</p>
+                    <p>The system monitors key environmental parameters including air quality, temperature, humidity, noise pollution, and water quality, providing valuable insights for researchers, policymakers, and the general public.</p>
+                </div>
+                <div class="col-lg-6">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='500' height='300' viewBox='0 0 500 300'><rect width='500' height='300' fill='%23f6f6e8'/><circle cx='250' cy='150' r='100' fill='%236fb98f' opacity='0.7'/><text x='250' y='160' font-family='Arial' font-size='20' text-anchor='middle' fill='%232c3e50'>Environmental Monitoring</text></svg>" class="img-fluid rounded" alt="EcoTrack Overview">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Statement -->
+    <section id="problem" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title">Problem Statement</h2>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <p class="card-text">Current environmental monitoring systems often face several challenges:</p>
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item">Lack of real-time data collection and reporting</li>
+                                <li class="list-group-item">High costs associated with traditional monitoring equipment</li>
+                                <li class="list-group-item">Limited accessibility to environmental data for researchers and the public</li>
+                                <li class="list-group-item">Insufficient integration of multiple environmental parameters</li>
+                                <li class="list-group-item">Difficulty in visualizing and interpreting complex environmental data</li>
+                            </ul>
+                            <p class="card-text mt-3">These limitations hinder effective environmental management and public awareness, creating a need for a more integrated, affordable, and user-friendly solution.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Objectives Section -->
+    <section id="objectives" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Project Objectives</h2>
+            <div class="row">
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="feature-card card">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon">
+                                <i class="fas fa-temperature-low"></i>
+                            </div>
+                            <h4 class="card-title">Real-time Monitoring</h4>
+                            <p class="card-text">Develop a system capable of continuously monitoring multiple environmental parameters with minimal latency.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="feature-card card">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon">
+                                <i class="fas fa-microchip"></i>
+                            </div>
+                            <h4 class="card-title">IoT Integration</h4>
+                            <p class="card-text">Design and implement a network of affordable IoT sensors for distributed environmental data collection.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="feature-card card">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h4 class="card-title">Data Analytics</h4>
+                            <p class="card-text">Create advanced analytics algorithms to process environmental data and generate actionable insights.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="feature-card card">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <h4 class="card-title">User Interface</h4>
+                            <p class="card-text">Develop an intuitive web and mobile interface for data visualization and system management.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="feature-card card">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <h4 class="card-title">Data Accessibility</h4>
+                            <p class="card-text">Ensure environmental data is easily accessible to researchers, policymakers, and the general public.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="feature-card card">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon">
+                                <i class="fas fa-bell"></i>
+                            </div>
+                            <h4 class="card-title">Alert System</h4>
+                            <p class="card-text">Implement an automated alert system for notifying users about critical environmental changes.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Methodology Section -->
+    <section id="methodology" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title">Methodology</h2>
+            
+            <div class="row mb-5">
+                <div class="col-lg-12">
+                    <h3 class="mb-4">System Architecture</h3>
+                    <div class="text-center">
+                        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='400' viewBox='0 0 800 400'><rect width='800' height='400' fill='%23f8f9fa'/><rect x='50' y='150' width='120' height='60' rx='10' fill='%232c7873'/><text x='110' y='185' font-family='Arial' font-size='12' text-anchor='middle' fill='white'>Sensors</text><rect x='250' y='150' width='120' height='60' rx='10' fill='%232c7873'/><text x='310' y='185' font-family='Arial' font-size='12' text-anchor='middle' fill='white'>Micro-controller</text><rect x='450' y='150' width='120' height='60' rx='10' fill='%232c7873'/><text x='510' y='185' font-family='Arial' font-size='12' text-anchor='middle' fill='white'>Cloud API</text><rect x='650' y='150' width='120' height='60' rx='10' fill='%232c7873'/><text x='710' y='185' font-family='Arial' font-size='12' text-anchor='middle' fill='white'>Web Dashboard</text><path d='M170 180 L250 180' stroke='%232c3e50' fill='none' stroke-width='2'/><path d='M370 180 L450 180' stroke='%232c3e50' fill='none' stroke-width='2'/><path d='M570 180 L650 180' stroke='%232c3e50' fill='none' stroke-width='2'/></svg>" class="img-fluid" alt="System Architecture">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mb-5">
+                <div class="col-lg-12">
+                    <h3 class="mb-4">Development Process</h3>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <h5>Requirements Analysis</h5>
+                                <p>Conducted thorough analysis of user needs and system requirements through surveys and literature review.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <h5>System Design</h5>
+                                <p>Designed the system architecture, database schema, and user interface prototypes.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <h5>Hardware Development</h5>
+                                <p>Assembled and programmed sensor nodes using Arduino and Raspberry Pi microcontrollers.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <h5>Software Development</h5>
+                                <p>Developed the backend API using Python and Flask, and the frontend using React.js.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <h5>Testing & Validation</h5>
+                                <p>Conducted rigorous testing of both hardware and software components to ensure reliability.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <h5>Deployment</h5>
+                                <p>Deployed the system in a real-world environment for pilot testing and data collection.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-12">
+                    <h3 class="mb-4">Technologies Used</h3>
+                    <div class="d-flex flex-wrap justify-content-center">
+                        <div class="text-center mx-4 mb-4">
+                            <i class="fab fa-python tech-icon"></i>
+                            <p>Python</p>
+                        </div>
+                        <div class="text-center mx-4 mb-4">
+                            <i class="fab fa-js-square tech-icon"></i>
+                            <p>JavaScript</p>
+                        </div>
+                        <div class="text-center mx-4 mb-4">
+                            <i class="fab fa-react tech-icon"></i>
+                            <p>React</p>
+                        </div>
+                        <div class="text-center mx-4 mb-4">
+                            <i class="fas fa-database tech-icon"></i>
+                            <p>MySQL</p>
+                        </div>
+                        <div class="text-center mx-4 mb-4">
+                            <i class="fas fa-microchip tech-icon"></i>
+                            <p>Arduino</p>
+                        </div>
+                        <div class="text-center mx-4 mb-4">
+                            <i class="fab fa-aws tech-icon"></i>
+                            <p>AWS</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section id="results" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Results & Discussion</h2>
+            
+            <div class="row mb-5">
+                <div class="col-lg-12">
+                    <h3 class="mb-4">Key Achievements</h3>
+                    <div class="row">
+                        <div class="col-md-4 text-center result-metric">
+                            <div class="metric-value">96.7%</div>
+                            <p>Data Accuracy</p>
+                        </div>
+                        <div class="col-md-4 text-center result-metric">
+                            <div class="metric-value">2.8s</div>
+                            <p>Average Response Time</p>
+                        </div>
+                        <div class="col-md-4 text-center result-metric">
+                            <div class="metric-value">99.2%</div>
+                            <p>System Uptime</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mb-5">
+                <div class="col-lg-6">
+                    <h4 class="mb-4">System Performance</h4>
+                    <p>The EcoTrack system successfully demonstrated its capability to monitor environmental parameters in real-time with high accuracy. The IoT sensors provided reliable data with minimal transmission loss, and the web interface allowed for intuitive data visualization.</p>
+                    <p>During the testing phase, the system successfully detected and reported variations in air quality, temperature fluctuations, and humidity changes, providing valuable environmental insights.</p>
+                </div>
+                <div class="col-lg-6">
+                    <div class="demo-image">
+                        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='500' height='300' viewBox='0 0 500 300'><rect width='500' height='300' fill='%23f6f6e8'/><line x1='50' y1='250' x2='450' y2='250' stroke='%23333' stroke-width='2'/><line x1='50' y1='250' x2='50' y2='50' stroke='%23333' stroke-width='2'/><polyline points='50,200 150,180 250,120 350,150 450,100' fill='none' stroke='%232c7873' stroke-width='3'/><circle cx='150' cy='180' r='5' fill='%232c7873'/><circle cx='250' cy='120' r='5' fill='%232c7873'/><circle cx='350' cy='150' r='5' fill='%232c7873'/><text x='100' y='270' font-family='Arial' font-size='12' text-anchor='middle'>Jan</text><text x='200' y='270' font-family='Arial' font-size='12' text-anchor='middle'>Feb</text><text x='300' y='270' font-family='Arial' font-size='12' text-anchor='middle'>Mar</text><text x='400' y='270' font-family='Arial' font-size='12' text-anchor='middle'>Apr</text><text x='30' y='200' font-family='Arial' font-size='12' text-anchor='middle'>50</text><text x='30' y='150' font-family='Arial' font-size='12' text-anchor='middle'>100</text><text x='30' y='100' font-family='Arial' font-size='12' text-anchor='middle'>150</text></svg>" class="img-fluid" alt="Performance Chart">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-12">
+                    <h4 class="mb-4">User Feedback</h4>
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <i class="fas fa-user-circle fa-2x me-3 text-primary"></i>
+                                        <div>
+                                            <h5 class="card-title mb-0">Environmental Researcher</h5>
+                                            <small class="text-muted">University of Technology</small>
+                                        </div>
+                                    </div>
+                                    <p class="card-text">"EcoTrack has revolutionized our data collection process. The real-time monitoring capabilities have significantly reduced the time between data collection and analysis."</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <i class="fas fa-user-circle fa-2x me-3 text-primary"></i>
+                                        <div>
+                                            <h5 class="card-title mb-0">City Planner</h5>
+                                            <small class="text-muted">Local Government</small>
+                                        </div>
+                                    </div>
+                                    <p class="card-text">"The comprehensive environmental data provided by EcoTrack has been invaluable in our urban planning initiatives. The alert system helps us respond quickly to pollution events."</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conclusion Section -->
+    <section id="conclusion" class="conclusion-section">
+        <div class="container">
+            <h2 class="section-title text-white">Conclusion & Future Work</h2>
+            
+            <div class="row mb-5">
+                <div class="col-lg-8 mx-auto">
+                    <div class="card">
+                        <div class="card-body p-4">
+                            <h4 class="card-title">Conclusion</h4>
+                            <p class="card-text">The EcoTrack project successfully demonstrates the potential of IoT technology in environmental monitoring. The system provides an affordable, scalable, and efficient solution for real-time environmental data collection and analysis.</p>
+                            <p class="card-text">By integrating multiple environmental parameters into a single platform, EcoTrack offers a comprehensive view of environmental conditions, enabling better decision-making for environmental conservation efforts.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="card">
+                        <div class="card-body p-4">
+                            <h4 class="card-title">Future Enhancements</h4>
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item">Integration of machine learning algorithms for predictive analysis</li>
+                                <li class="list-group-item">Expansion of sensor network to cover larger geographical areas</li>
+                                <li class="list-group-item">Development of a mobile application for on-the-go access</li>
+                                <li class="list-group-item">Implementation of blockchain technology for data security and transparency</li>
+                                <li class="list-group-item">Addition of more environmental parameters (e.g., radiation levels, soil quality)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- References -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title">References</h2>
+            
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="reference-card">
+                        <p>Smith, J., & Johnson, A. (2022). IoT-based Environmental Monitoring Systems: A Comprehensive Review. Journal of Environmental Technology, 15(3), 45-62.</p>
+                    </div>
+                    <div class="reference-card">
+                        <p>Chen, L., & Wang, H. (2021). Real-time Data Processing in Distributed Sensor Networks. Proceedings of the International Conference on IoT Systems, 112-125.</p>
+                    </div>
+                    <div class="reference-card">
+                        <p>Environmental Protection Agency. (2023). Guidelines for Environmental Monitoring Systems. EPA Publications.</p>
+                    </div>
+                    <div class="reference-card">
+                        <p>Kumar, R., & Singh, P. (2022). Advanced Data Visualization Techniques for Environmental Data. Data Science Journal, 8(2), 78-94.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h4>EcoTrack</h4>
+                    <p>An innovative environmental monitoring system providing real-time data and analytics for a sustainable future.</p>
+                </div>
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h4>Contact Information</h4>
+                    <p><i class="fas fa-envelope me-2"></i> info@ecotrack.com</p>
+                    <p><i class="fas fa-phone me-2"></i> +1 (555) 123-4567</p>
+                    <p><i class="fas fa-map-marker-alt me-2"></i> Environmental Science Building, University Campus</p>
+                </div>
+                <div class="col-lg-4">
+                    <h4>Project Team</h4>
+                    <p>Project Advisor: Dr. Emily Johnson</p>
+                    <p>Team Members: John Smith, Maria Garcia, David Kim, Sarah Chen</p>
+                </div>
+            </div>
+            <hr class="mt-4 mb-4" style="border-color: rgba(255,255,255,0.1);">
+            <div class="text-center">
+                <p>© 2023 EcoTrack Project. This website is for academic defense purposes only.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResearchHub - Final Year Project Portal</title>
+    <style>
+        :root {
+            --primary: #3498db;
+            --secondary: #2c3e50;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 1.5rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.6rem 1.2rem;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #c0392b;
+            transform: translateY(-2px);
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 4rem 0;
+            text-align: center;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23f8f9fa"/><path d="M0 0L100 100" stroke="%23e9ecef" stroke-width="1"/><path d="M100 0L0 100" stroke="%23e9ecef" stroke-width="1"/></svg>');
+            background-size: cover;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            color: #666;
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 4rem 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--dark);
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .section-title p {
+            color: #777;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        /* Projects Section */
+        .projects {
+            padding: 4rem 0;
+            background-color: #f8f9fa;
+        }
+        
+        .project-filters {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .project-filter {
+            padding: 0.5rem 1rem;
+            margin: 0 0.5rem 0.5rem 0;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .project-filter.active, .project-filter:hover {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .project-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .project-img {
+            height: 200px;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #777;
+            font-weight: bold;
+        }
+        
+        .project-content {
+            padding: 1.5rem;
+        }
+        
+        .project-content h3 {
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+        
+        .project-content p {
+            color: #777;
+            margin-bottom: 1rem;
+        }
+        
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+        
+        .project-tag {
+            padding: 0.2rem 0.5rem;
+            background-color: #eaf2f8;
+            color: var(--primary);
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Authentication Forms */
+        .auth-container {
+            max-width: 400px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .auth-container h2 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #555;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        /* Dashboard */
+        .dashboard {
+            padding: 2rem 0;
+        }
+        
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .welcome {
+            font-size: 1.5rem;
+            color: var(--dark);
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-title {
+            color: #777;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--secondary);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-section p {
+            margin-bottom: 1rem;
+            color: #ccc;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1rem;
+            border-top: 1px solid #4a6572;
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Research<span>Hub</span></div>
+                <ul class="nav-links">
+                    <li><a href="#" class="active">Home</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#" onclick="showLogin()">Login</a></li>
+                    <li><a href="#" onclick="showRegister()" class="btn">Register</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Showcase Your Final Year Project</h1>
+            <p>ResearchHub is a platform for students to showcase their final year projects, collaborate with peers, and get feedback from academic professionals.</p>
+            <a href="#" onclick="showRegister()" class="btn">Get Started</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Choose ResearchHub?</h2>
+                <p>Our platform provides everything you need to showcase your final year project and connect with the academic community.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📁</div>
+                    <h3>Project Portfolio</h3>
+                    <p>Create a professional portfolio of your final year project with detailed descriptions, images, and documentation.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h3>Collaboration</h3>
+                    <p>Connect with other students, form teams, and collaborate on projects with our built-in collaboration tools.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>Feedback System</h3>
+                    <p>Receive constructive feedback from academic professionals and peers to improve your project.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Discovery</h3>
+                    <p>Discover projects from various disciplines and get inspired for your own final year project.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects">
+        <div class="container">
+            <div class="section-title">
+                <h2>Featured Projects</h2>
+                <p>Explore some of the outstanding final year projects created by students using our platform.</p>
+            </div>
+            <div class="project-filters">
+                <div class="project-filter active" data-filter="all">All</div>
+                <div class="project-filter" data-filter="cs">Computer Science</div>
+                <div class="project-filter" data-filter="engineering">Engineering</div>
+                <div class="project-filter" data-filter="business">Business</div>
+                <div class="project-filter" data-filter="design">Design</div>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card" data-category="cs">
+                    <div class="project-img">AI Research Project Image</div>
+                    <div class="project-content">
+                        <h3>AI-Based Learning System</h3>
+                        <p>An adaptive learning system that uses machine learning to personalize educational content.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">AI</span>
+                            <span class="project-tag">Education</span>
+                            <span class="project-tag">Machine Learning</span>
+                        </div>
+                        <a href="#" class="btn">View Project</a>
+                    </div>
+                </div>
+                <div class="project-card" data-category="engineering">
+                    <div class="project-img">Renewable Energy Project Image</div>
+                    <div class="project-content">
+                        <h3>Solar Energy Optimization</h3>
+                        <p>A system to optimize solar energy collection and storage for residential use.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">Energy</span>
+                            <span class="project-tag">Sustainability</span>
+                            <span class="project-tag">Engineering</span>
+                        </div>
+                        <a href="#" class="btn">View Project</a>
+                    </div>
+                </div>
+                <div class="project-card" data-category="business">
+                    <div class="project-img">Business Analytics Image</div>
+                    <div class="project-content">
+                        <h3>Market Prediction Model</h3>
+                        <p>A predictive analytics model for stock market trends using historical data.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">Finance</span>
+                            <span class="project-tag">Analytics</span>
+                            <span class="project-tag">Business</span>
+                        </div>
+                        <a href="#" class="btn">View Project</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Form (Initially Hidden) -->
+    <section id="login-form" style="display: none;">
+        <div class="container">
+            <div class="auth-container">
+                <h2>Login to Your Account</h2>
+                <form id="login">
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Login</button>
+                </form>
+                <p style="text-align: center; margin-top: 1rem;">
+                    Don't have an account? <a href="#" onclick="showRegister()" style="color: var(--primary);">Register</a>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Register Form (Initially Hidden) -->
+    <section id="register-form" style="display: none;">
+        <div class="container">
+            <div class="auth-container">
+                <h2>Create an Account</h2>
+                <form id="register">
+                    <div class="form-group">
+                        <label for="register-name">Full Name</label>
+                        <input type="text" id="register-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">Email</label>
+                        <input type="email" id="register-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Password</label>
+                        <input type="password" id="register-password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-confirm">Confirm Password</label>
+                        <input type="password" id="register-confirm" required>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Register</button>
+                </form>
+                <p style="text-align: center; margin-top: 1rem;">
+                    Already have an account? <a href="#" onclick="showLogin()" style="color: var(--primary);">Login</a>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard (Initially Hidden) -->
+    <section id="dashboard" style="display: none;">
+        <div class="container">
+            <div class="dashboard">
+                <div class="dashboard-header">
+                    <h2 class="welcome">Welcome, <span id="user-name">User</span>!</h2>
+                    <button class="btn" onclick="logout()">Logout</button>
+                </div>
+                
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-number">3</div>
+                        <div class="stat-title">Projects</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">12</div>
+                        <div class="stat-title">Comments Received</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">47</div>
+                        <div class="stat-title">Profile Views</div>
+                    </div>
+                </div>
+                
+                <div class="section-title">
+                    <h2>Your Projects</h2>
+                    <p>Manage your final year projects and add new ones.</p>
+                </div>
+                
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <div class="project-img">Your Project Image</div>
+                        <div class="project-content">
+                            <h3>Your Project Title</h3>
+                            <p>Brief description of your project goes here.</p>
+                            <a href="#" class="btn">Edit Project</a>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-img" style="background-color: #eaf2f8; color: var(--primary); display: flex; align-items: center; justify-content: center;">
+                            <div style="text-align: center;">
+                                <div style="font-size: 3rem;">+</div>
+                                <div>Add New Project</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About ResearchHub</h3>
+                    <p>ResearchHub is a platform for students to showcase their final year projects and connect with the academic community.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#projects">Projects</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Information</h3>
+                    <p>Email: info@researchhub.com</p>
+                    <p>Phone: +1 (123) 456-7890</p>
+                    <p>Address: 123 University Ave, Academic City</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 ResearchHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simulated database using localStorage
+        const simulateBackend = {
+            init: function() {
+                if (!localStorage.getItem('users')) {
+                    localStorage.setItem('users', JSON.stringify([]));
+                }
+                if (!localStorage.getItem('currentUser')) {
+                    localStorage.setItem('currentUser', JSON.stringify(null));
+                }
+            },
+            
+            getUsers: function() {
+                return JSON.parse(localStorage.getItem('users'));
+            },
+            
+            addUser: function(user) {
+                const users = this.getUsers();
+                users.push(user);
+                localStorage.setItem('users', JSON.stringify(users));
+            },
+            
+            findUser: function(email) {
+                const users = this.getUsers();
+                return users.find(user => user.email === email);
+            },
+            
+            setCurrentUser: function(user) {
+                localStorage.setItem('currentUser', JSON.stringify(user));
+            },
+            
+            getCurrentUser: function() {
+                return JSON.parse(localStorage.getItem('currentUser'));
+            },
+            
+            logout: function() {
+                localStorage.setItem('currentUser', JSON.stringify(null));
+            }
+        };
+
+        // Initialize the simulated backend
+        simulateBackend.init();
+
+        // DOM Elements
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        const dashboard = document.getElementById('dashboard');
+        const mainContent = document.querySelector('main');
+
+        // Check if user is logged in
+        function checkAuth() {
+            const user = simulateBackend.getCurrentUser();
+            if (user) {
+                showDashboard();
+            }
+        }
+
+        // Show login form
+        function showLogin() {
+            hideAllSections();
+            loginForm.style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+
+        // Show register form
+        function showRegister() {
+            hideAllSections();
+            registerForm.style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+
+        // Show dashboard
+        function showDashboard() {
+            hideAllSections();
+            const user = simulateBackend.getCurrentUser();
+            if (user) {
+                document.getElementById('user-name').textContent = user.name;
+            }
+            dashboard.style.display = 'block';
+        }
+
+        // Hide all auth sections
+        function hideAllSections() {
+            loginForm.style.display = 'none';
+            registerForm.style.display = 'none';
+            dashboard.style.display = 'none';
+            
+            // Show main content only if not logged in
+            const user = simulateBackend.getCurrentUser();
+            if (!user) {
+                document.querySelector('.hero').style.display = 'block';
+                document.querySelector('.features').style.display = 'block';
+                document.querySelector('.projects').style.display = 'block';
+            } else {
+                document.querySelector('.hero').style.display = 'none';
+                document.querySelector('.features').style.display = 'none';
+                document.querySelector('.projects').style.display = 'none';
+            }
+        }
+
+        // Logout function
+        function logout() {
+            simulateBackend.logout();
+            hideAllSections();
+            document.querySelector('.hero').style.display = 'block';
+            document.querySelector('.features').style.display = 'block';
+            document.querySelector('.projects').style.display = 'block';
+        }
+
+        // Login form submission
+        document.getElementById('login').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            const user = simulateBackend.findUser(email);
+            
+            if (user && user.password === password) {
+                simulateBackend.setCurrentUser(user);
+                showDashboard();
+            } else {
+                alert('Invalid email or password');
+            }
+        });
+
+        // Register form submission
+        document.getElementById('register').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('register-name').value;
+            const email = document.getElementById('register-email').value;
+            const password = document.getElementById('register-password').value;
+            const confirm = document.getElementById('register-confirm').value;
+            
+            if (password !== confirm) {
+                alert('Passwords do not match');
+                return;
+            }
+            
+            if (simulateBackend.findUser(email)) {
+                alert('User with this email already exists');
+                return;
+            }
+            
+            const user = {
+                name,
+                email,
+                password
+            };
+            
+            simulateBackend.addUser(user);
+            simulateBackend.setCurrentUser(user);
+            showDashboard();
+        });
+
+        // Project filtering
+        document.querySelectorAll('.project-filter').forEach(filter => {
+            filter.addEventListener('click', function() {
+                // Remove active class from all filters
+                document.querySelectorAll('.project-filter').forEach(f => {
+                    f.classList.remove('active');
+                });
+                
+                // Add active class to clicked filter
+                this.classList.add('active');
+                
+                const filterValue = this.getAttribute('data-filter');
+                
+                // Filter projects
+                document.querySelectorAll('.project-card').forEach(project => {
+                    if (filterValue === 'all' || project.getAttribute('data-category') === filterValue) {
+                        project.style.display = 'block';
+                    } else {
+                        project.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Initialize page
+        hideAllSections();
+        checkAuth();
+    </script>
+</body>
+</html>

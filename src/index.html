@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Recovery Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        whatsapp: {
+                            light: '#25D366',
+                            DEFAULT: '#128C7E',
+                            dark: '#075E54',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            min-height: 100vh;
+        }
+        
+        .card {
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #25D366;
+            color: white;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .warning {
+            border-left: 4px solid #f59e0b;
+        }
+        
+        .important {
+            border-left: 4px solid #ef4444;
+        }
+        
+        .success {
+            border-left: 4px solid #10b981;
+        }
+        
+        .header-gradient {
+            background: linear-gradient(90deg, #25D366 0%, #128C7E 100%);
+        }
+        
+        .btn-whatsapp {
+            background: #25D366;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-whatsapp:hover {
+            background: #128C7E;
+            transform: scale(1.05);
+        }
+        
+        .animate-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translatey(0px); }
+            50% { transform: translatey(-10px); }
+            100% { transform: translatey(0px); }
+        }
+    </style>
+</head>
+<body class="font-sans py-8 px-4">
+    <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden mb-10">
+        <div class="header-gradient text-white py-6 px-8">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-3xl font-bold"><i class="fab fa-whatsapp mr-3"></i>WhatsApp Recovery Guide</h1>
+                    <p class="mt-2 opacity-90">What to do when you've lost your number but want to recover WhatsApp</p>
+                </div>
+                <div class="floating hidden md:block">
+                    <i class="fab fa-whatsapp text-5xl opacity-80"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-8">
+            <div class="bg-blue-100 p-6 rounded-lg mb-8">
+                <h2 class="text-xl font-semibold text-blue-800 mb-3"><i class="fas fa-exclamation-circle mr-2"></i>Situation Overview</h2>
+                <p class="text-blue-700">You have WhatsApp on a device but lost access to the phone number, and you want to transfer your WhatsApp account to a new phone. This guide will walk you through the steps to recover your account.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 mb-10">
+                <div class="bg-red-100 p-5 rounded-lg important">
+                    <h3 class="font-semibold text-red-800 mb-2"><i class="fas fa-exclamation-triangle mr-2"></i>Important Note</h3>
+                    <p class="text-red-700">Without access to your original phone number, you cannot verify your account on a new device. WhatsApp requires SMS verification for security.</p>
+                </div>
+
+                <div class="bg-amber-100 p-5 rounded-lg warning">
+                    <h3 class="font-semibold text-amber-800 mb-2"><i class="fas fa-lightbulb mr-2"></i>Key Consideration</h3>
+                    <p class="text-amber-700">If you've lost your number permanently, you'll need to contact your mobile provider to try to recover the number first.</p>
+                </div>
+            </div>
+
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 pt-4 border-t border-gray-200">Step-by-Step Recovery Process</h2>
+
+            <div class="space-y-10">
+                <div class="card bg-white p-6 rounded-lg shadow">
+                    <div class="step-number">1</div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">Try to Recover Your Phone Number</h3>
+                    <p class="text-gray-600 mb-4">Contact your mobile service provider immediately to see if they can restore your lost number. This is the most straightforward solution.</p>
+                    <div class="bg-gray-100 p-4 rounded-lg">
+                        <p class="text-sm text-gray-700"><i class="fas fa-info-circle mr-2 text-blue-500"></i>If successful, you can then verify WhatsApp on your new phone normally using SMS verification.</p>
+                    </div>
+                </div>
+
+                <div class="card bg-white p-6 rounded-lg shadow">
+                    <div class="step-number">2</div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">Use WhatsApp's "Verify via SMS" Option</h3>
+                    <p class="text-gray-600 mb-4">If you still have WhatsApp active on your old device, try these steps:</p>
+                    <ul class="list-disc pl-5 text-gray-600 mb-4 space-y-2">
+                        <li>Install WhatsApp on your new phone</li>
+                        <li>Enter your old phone number when prompted</li>
+                        <li>Select "Verify via SMS" and wait for the text message</li>
+                        <li>If the SMS doesn't arrive, choose "Call me" for voice verification</li>
+                    </ul>
+                    <div class="bg-gray-100 p-4 rounded-lg">
+                        <p class="text-sm text-gray-700"><i class="fas fa-info-circle mr-2 text-blue-500"></i>This only works if you still have access to the number and can receive SMS/calls.</p>
+                    </div>
+                </div>
+
+                <div class="card bg-white p-6 rounded-lg shadow">
+                    <div class="step-number">3</div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">Transfer Directly from Old Device</h3>
+                    <p class="text-gray-600 mb-4">If you still have physical access to the old device with WhatsApp:</p>
+                    <ul class="list-disc pl-5 text-gray-600 mb-4 space-y-2">
+                        <li>Use WhatsApp's built-in "Chat Transfer" feature</li>
+                        <li>Go to Settings > Chats > Chat Transfer on your old device</li>
+                        <li>Scan the QR code with your new phone</li>
+                        <li>This transfers chats without needing verification</li>
+                    </ul>
+                    <div class="bg-amber-100 p-4 rounded-lg">
+                        <p class="text-sm text-amber-700"><i class="fas fa-exclamation-triangle mr-2"></i>This transfers chats but doesn't activate your account on the new phone with the old number.</p>
+                    </div>
+                </div>
+
+                <div class="card bg-white p-6 rounded-lg shadow">
+                    <div class="step-number">4</div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">Contact WhatsApp Support</h3>
+                    <p class="text-gray-600 mb-4">If you cannot recover your number, contact WhatsApp support directly:</p>
+                    <ul class="list-disc pl-5 text-gray-600 mb-4 space-y-2">
+                        <li>Email support@whatsapp.com with your situation</li>
+                        <li>Include details about your lost number and account</li>
+                        <li>Provide any proof of ownership you might have</li>
+                    </ul>
+                    <div class="bg-gray-100 p-4 rounded-lg">
+                        <p class="text-sm text-gray-700"><i class="fas fa-info-circle mr-2 text-blue-500"></i>Response times may vary, and there's no guarantee of account recovery without number access.</p>
+                    </div>
+                </div>
+
+                <div class="card bg-white p-6 rounded-lg shadow">
+                    <div class="step-number">5</div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">Last Resort: Create New Account</h3>
+                    <p class="text-gray-600 mb-4">If all else fails, you'll need to create a new WhatsApp account with a new number and inform your contacts.</p>
+                    <div class="bg-blue-100 p-4 rounded-lg">
+                        <p class="text-sm text-blue-700"><i class="fas fa-lightbulb mr-2"></i>Before doing this, back up your chats from the old device if possible, though you won't be able to restore them to the new account without the same number.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-green-100 p-6 rounded-lg mt-10 success">
+                <h3 class="font-semibold text-green-800 mb-3"><i class="fas fa-shield-alt mr-2"></i>Prevention for the Future</h3>
+                <p class="text-green-700">To avoid this situation in the future:</p>
+                <ul class="list-disc pl-5 text-green-700 mt-2 space-y-2">
+                    <li>Regularly back up your chats to Google Drive or iCloud</li>
+                    <li>Enable two-step verification in WhatsApp Settings > Account</li>
+                    <li>Keep your recovery email address updated</li>
+                    <li>Consider using a number portability service if changing providers</li>
+                </ul>
+            </div>
+
+            <div class="mt-10 text-center">
+                <a href="#" class="btn-whatsapp text-white font-semibold py-3 px-8 rounded-lg inline-flex items-center">
+                    <i class="fab fa-whatsapp text-xl mr-2"></i> Open WhatsApp Support
+                </a>
+                <p class="text-gray-600 mt-4 text-sm">Note: This button links to WhatsApp's official support page</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center text-gray-600 text-sm mt-8">
+        <p>This is an informational guide only. Not affiliated with WhatsApp Inc.</p>
+        <p>© 2025 WhatsApp Recovery Guide. For educational purposes.</p>
+    </footer>
+</body>
+</html>

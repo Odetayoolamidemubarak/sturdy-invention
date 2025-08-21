@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus - Business Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        secondary: {
+                            50: '#faf6f0',
+                            100: '#f5ebdc',
+                            200: '#edd8bb',
+                            300: '#e2bd90',
+                            400: '#d69a5e',
+                            500: '#c97a3c',
+                            600: '#bb6230',
+                            700: '#9c4d2a',
+                            800: '#7e3f28',
+                            900: '#663523',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Poppins', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translatey(0px)' },
+                            '50%': { transform: 'translatey(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1f2937;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(120deg, rgba(14,165,233,0.9) 0%, rgba(7,89,133,0.9) 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #0ea5e9;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .testimonial-card {
+            transition: all 0.4s ease;
+        }
+        
+        .testimonial-card:hover {
+            transform: scale(1.03);
+        }
+        
+        .btn-primary {
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(14, 165, 233, 0.4);
+        }
+        
+        /* Mobile menu styles */
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+        
+        /* Back to top button */
+        .back-to-top {
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Loading animation */
+        .loading-bar {
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(to right, #0ea5e9, #0369a1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 9999;
+            transform: translateX(-100%);
+        }
+        
+        .loading-bar.animate {
+            animation: loading 1.5s ease-in-out;
+        }
+        
+        @keyframes loading {
+            0% { transform: translateX(-100%); }
+            50% { transform: translateX(0); }
+            100% { transform: translateX(100%); }
+        }
+        
+        /* Form validation styles */
+        .form-input.error {
+            border-color: #ef4444;
+        }
+        
+        .form-input.success {
+            border-color: #10b981;
+        }
+        
+        .error-message {
+            color: #ef4444;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+        
+        .error-message.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading bar -->
+    <div class="loading-bar"></div>
+    
+    <!-- Back to top button -->
+    <button class="back-to-top fixed bottom-8 right-8 w-12 h-12 rounded-full bg-primary-600 text-white shadow-lg z-40 flex items-center justify-center">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+    
+    <!-- Mobile menu overlay -->
+    <div class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden" id="mobile-menu-overlay"></div>
+    
+    <!-- Mobile menu -->
+    <div class="mobile-menu fixed top-0 left-0 h-full w-64 bg-white shadow-lg z-50 p-6">
+        <div class="flex justify-between items-center mb-10">
+            <div class="flex items-center">
+                <div class="w-10 h-10 rounded-lg bg-primary-600 flex items-center justify-center text-white font-bold text-xl mr-2">N</div>
+                <span class="text-2xl font-display font-bold text-gray-800">Nexus</span>
+            </div>
+            <button class="close-mobile-menu text-gray-800">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+        </div>
+        
+        <nav class="flex flex-col space-y-6">
+            <a href="#" class="nav-link font-medium mobile-nav-link">Home</a>
+            <a href="#services" class="nav-link font-medium mobile-nav-link">Services</a>
+            <a href="#about" class="nav-link font-medium mobile-nav-link">About</a>
+            <a href="#testimonials" class="nav-link font-medium mobile-nav-link">Testimonials</a>
+            <a href="#contact" class="nav-link font-medium mobile-nav-link">Contact</a>
+        </nav>
+        
+        <div class="mt-8 pt-8 border-t border-gray-200">
+            <button class="w-full mb-4 px-4 py-2 rounded-lg font-medium text-primary-600 hover:text-primary-700">Login</button>
+            <button class="w-full px-6 py-2 bg-primary-600 text-white rounded-lg font-medium btn-primary">Sign Up</button>
+        </div>
+    </div>
+
+    <!-- Header/Navigation -->
+    <header class="fixed w-full bg-white shadow-md z-30">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 rounded-lg bg-primary-600 flex items-center justify-center text-white font-bold text-xl mr-2">N</div>
+                    <span class="text-2xl font-display font-bold text-gray-800">Nexus</span>
+                </div>
+                
+                <nav class="hidden md:flex space-x-10">
+                    <a href="#" class="nav-link font-medium">Home</a>
+                    <a href="#services" class="nav-link font-medium">Services</a>
+                    <a href="#about" class="nav-link font-medium">About</a>
+                    <a href="#testimonials" class="nav-link font-medium">Testimonials</a>
+                    <a href="#contact" class="nav-link font-medium">Contact</a>
+                </nav>
+                
+                <div class="flex items-center space-x-4">
+                    <button class="px-4 py-2 rounded-lg font-medium text-primary-600 hover:text-primary-700 hidden md:block">Login</button>
+                    <button class="px-6 py-2 bg-primary-600 text-white rounded-lg font-medium btn-primary">Sign Up</button>
+                    <button class="md:hidden text-gray-800 open-mobile-menu">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 px-4 hero-gradient text-white">
+        <div class="container mx-auto">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-12 md:mb-0">
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-display font-bold mb-6 leading-tight">Transform Your Business with Digital Solutions</h1>
+                    <p class="text-xl mb-8 opacity-90">We help businesses grow with cutting-edge technology, innovative strategies, and expert guidance.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <button class="px-8 py-4 bg-white text-primary-600 font-semibold rounded-lg btn-primary">Get Started</button>
+                        <button class="px-8 py-4 border-2 border-white text-white font-semibold rounded-lg hover:bg-white hover:text-primary-600 transition-all duration-300">Learn More</button>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="relative w-full max-w-lg">
+                        <div class="absolute top-0 left-0 w-72 h-72 bg-white opacity-10 rounded-full animate-float"></div>
+                        <div class="absolute bottom-0 right-0 w-72 h-72 bg-primary-300 opacity-10 rounded-full animate-float" style="animation-delay: 2s;"></div>
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Business Team" class="relative z-10 rounded-xl shadow-2xl">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 px-4 bg-gray-50">
+        <div class="container mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-4xl font-display font-bold mb-4">Our Services</h2>
+                <p class="text-gray-600 text-lg">We offer a wide range of services to help your business thrive in the digital age.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service Card 1 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg card-hover">
+                    <div class="w-16 h-16 rounded-lg bg-primary-100 flex items-center justify-center text-primary-600 mb-6">
+                        <i class="fas fa-laptop-code text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-display font-bold mb-4">Web Development</h3>
+                    <p class="text-gray-600 mb-4">Custom websites and web applications built with the latest technologies for optimal performance.</p>
+                    <a href="#" class="text-primary-600 font-semibold flex items-center">
+                        Learn more
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Service Card 2 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg card-hover">
+                    <div class="w-16 h-16 rounded-lg bg-primary-100 flex items-center justify-center text-primary-600 mb-6">
+                        <i class="fas fa-chart-line text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-display font-bold mb-4">Digital Marketing</h3>
+                    <p class="text-gray-600 mb-4">Data-driven marketing strategies to increase your online visibility and drive growth.</p>
+                    <a href="#" class="text-primary-600 font-semibold flex items-center">
+                        Learn more
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Service Card 3 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg card-hover">
+                    <div class="w-16 h-16 rounded-lg bg-primary-100 flex items-center justify-center text-primary-600 mb-6">
+                        <i class="fas fa-paint-brush text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-display font-bold mb-4">UI/UX Design</h3>
+                    <p class="text-gray-600 mb-4">User-centered design solutions that enhance engagement and improve conversion rates.</p>
+                    <a href="#" class="text-primary-600 font-semibold flex items-center">
+                        Learn more
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Service Card 4 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg card-hover">
+                    <div class="w-16 h-16 rounded-lg bg-primary-100 flex items-center justify-center text-primary-600 mb-6">
+                        <i class="fas fa-mobile-alt text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-display font-bold mb-4">App Development</h3>
+                    <p class="text-gray-600 mb-4">Native and cross-platform mobile applications for iOS and Android devices.</p>
+                    <a href="#" class="text-primary-600 font-semibold flex items-center">
+                        Learn more
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Service Card 5 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg card-hover">
+                    <div class="w-16 h-16 rounded-lg bg-primary-100 flex items-center justify-center text-primary-600 mb-6">
+                        <i class="fas fa-cloud text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-display font-bold mb-4">Cloud Solutions</h3>
+                    <p class="text-gray-600 mb-4">Scalable cloud infrastructure and services to support your business operations.</p>
+                    <a href="#" class="text-primary-600 font-semibold flex items-center">
+                        Learn more
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Service Card 6 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg card-hover">
+                    <div class="w-16 h-16 rounded-lg bg-primary-100 flex items-center justify-center text-primary-600 mb-6">
+                        <i class="fas fa-shield-alt text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-display font-bold mb-4">Cyber Security</h3>
+                    <p class="text-gray-600 mb-4">Comprehensive security solutions to protect your data and digital assets.</p>
+                    <a href="#" class="text-primary-600 font-semibold flex items-center">
+                        Learn more
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-4 bg-white">
+        <div class="container mx-auto">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-12 md:mb-0">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1171&q=80" alt="Our Team" class="rounded-xl shadow-xl">
+                </div>
+                <div class="md:w-1/2 md:pl-16">
+                    <h2 class="text-3xl md:text-4xl font-display font-bold mb-6">About Our Company</h2>
+                    <p class="text-gray-600 mb-6 text-lg">Founded in 2010, Nexus has been at the forefront of digital innovation, helping businesses transform and thrive in an increasingly competitive landscape.</p>
+                    <p class="text-gray-600 mb-8 text-lg">Our team of experts brings together decades of experience in technology, design, and business strategy to deliver solutions that drive real results.</p>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <h3 class="text-4xl font-display font-bold text-primary-600 mb-2">250+</h3>
+                            <p class="text-gray-600">Projects Completed</p>
+                        </div>
+                        <div>
+                            <h3 class="text-4xl font-display font-bold text-primary-600 mb-2">98%</h3>
+                            <p class="text-gray-600">Client Satisfaction</p>
+                        </div>
+                        <div>
+                            <h3 class="text-4xl font-display font-bold text-primary-600 mb-2">50+</h3>
+                            <p class="text-gray-600">Team Members</p>
+                        </div>
+                        <div>
+                            <h3 class="text-4xl font-display font-bold text-primary-600 mb-2">12+</h3>
+                            <p class="text-gray-600">Years Experience</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 px-4 bg-primary-700 text-white">
+        <div class="container mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-4xl font-display font-bold mb-4">What Our Clients Say</h2>
+                <p class="opacity-80 text-lg">Hear from businesses that have transformed their operations with our solutions.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-primary-600 p-8 rounded-xl testimonial-card">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 rounded-full overflow-hidden mr-4">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="John Smith" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-display font-bold">John Smith</h4>
+                            <p class="opacity-80">CEO, TechSolutions Inc.</p>
+                        </div>
+                    </div>
+                    <p class="mb-6">"Nexus transformed our digital presence. Our website traffic increased by 150% and conversion rates tripled within just 3 months."</p>
+                    <div class="flex text-amber-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="bg-primary-600 p-8 rounded-xl testimonial-card">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 rounded-full overflow-hidden mr-4">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=688&q=80" alt="Sarah Johnson" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-display font-bold">Sarah Johnson</h4>
+                            <p class="opacity-80">Marketing Director, Bloom Retail</p>
+                        </div>
+                    </div>
+                    <p class="mb-6">"The team at Nexus understood our vision immediately. They delivered a stunning e-commerce platform that has driven a 200% increase in online sales."</p>
+                    <div class="flex text-amber-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="bg-primary-600 p-8 rounded-xl testimonial-card">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 rounded-full overflow-hidden mr-4">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Michael Chen" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-display font-bold">Michael Chen</h4>
+                            <p class="opacity-80">Founder, Innovate Labs</p>
+                        </div>
+                    </div>
+                    <p class="mb-6">"Their mobile app development expertise is unmatched. They delivered a flawless product on time and within budget. Couldn't be happier with the results."</p>
+                    <div class="flex text-amber-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-4 bg-gray-50">
+        <div class="container mx-auto">
+            <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden">
+                <div class="md:flex">
+                    <div class="md:w-2/5 bg-primary-600 text-white p-12 hidden md:block">
+                        <h3 class="text-2xl font-display font-bold mb-6">Get In Touch</h3>
+                        <p class="mb-6">Have a project in mind? Want to learn more about our services? Reach out to us—we'd love to hear from you.</p>
+                        <div class="space-y-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-map-marker-alt mr-4 text-xl"></i>
+                                <p>123 Business Ave, Suite 100<br>San Francisco, CA 94107</p>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-phone mr-4 text-xl"></i>
+                                <p>+1 (555) 123-4567</p>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-envelope mr-4 text-xl"></i>
+                                <p>info@nexus.example</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md:w-3/5 p-12">
+                        <h2 class="text-3xl font-display font-bold mb-6">Contact Us</h2>
+                        <form id="contact-form">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label for="name" class="block text-gray-700 mb-2">Your Name</label>
+                                    <input type="text" id="name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all form-input">
+                                    <div class="error-message" id="name-error"></div>
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-gray-700 mb-2">Email Address</label>
+                                    <input type="email" id="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all form-input">
+                                    <div class="error-message" id="email-error"></div>
+                                </div>
+                            </div>
+                            <div class="mb-6">
+                                <label for="subject" class="block text-gray-700 mb-2">Subject</label>
+                                <input type="text" id="subject" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all form-input">
+                                <div class="error-message" id="subject-error"></div>
+                            </div>
+                            <div class="mb-6">
+                                <label for="message" class="block text-gray-700 mb-2">Your Message</label>
+                                <textarea id="message" rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all form-input"></textarea>
+                                <div class="error-message" id="message-error"></div>
+                            </div>
+                            <button type="submit" class="px-8 py-4 bg-primary-600 text-white font-semibold rounded-lg btn-primary w-full">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 px-4">
+        <div class="container mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-6">
+                        <div class="w-10 h-10 rounded-lg bg-primary-600 flex items-center justify-center text-white font-bold text-xl mr-2">N</div>
+                        <span class="text-2xl font-display font-bold">Nexus</span>
+                    </div>
+                    <p class="text-gray-400 mb-6">Transforming businesses through innovative digital solutions and strategies.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary-600 transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary-600 transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary-600 transition-colors">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary-600 transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-display font-bold mb-6">Services</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Web Development</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Digital Marketing</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">UI/UX Design</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">App Development</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Cloud Solutions</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-display font-bold mb-6">Company</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Careers</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Case Studies</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Blog</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-display font-bold mb-6">Newsletter</h3>
+                    <p class="text-gray-400 mb-4">Subscribe to our newsletter for the latest updates and insights.</p>
+                    <form id="newsletter-form">
+                        <div class="flex">
+                            <input type="email" placeholder="Your email" class="px-4 py-3 w-full rounded-l-lg outline-none text-gray-800" id="newsletter-email">
+                            <button type="submit" class="bg-primary-600 px-4 py-3 rounded-r-lg hover:bg-primary-700 transition-colors">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                        <div class="error-message mt-2" id="newsletter-error"></div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+                <p>© 2023 Nexus. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Show loading animation
+            const loadingBar = document.querySelector('.loading-bar');
+            loadingBar.classList.add('animate');
+            
+            // Remove loading bar after animation completes
+            setTimeout(() => {
+                loadingBar.style.display = 'none';
+            }, 1500);
+            
+            // Mobile menu functionality
+            const mobileMenu = document.querySelector('.mobile-menu');
+            const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
+            const openMobileMenuBtn = document.querySelector('.open-mobile-menu');
+            const closeMobileMenuBtn = document.querySelector('.close-mobile-menu');
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+            
+            function openMobileMenu() {
+                mobileMenu.classList.add('active');
+                mobileMenuOverlay.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+            
+            function closeMobileMenu() {
+                mobileMenu.classList.remove('active');
+                mobileMenuOverlay.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }
+            
+            openMobileMenuBtn.addEventListener('click', openMobileMenu);
+            closeMobileMenuBtn.addEventListener('click', closeMobileMenu);
+            mobileMenuOverlay.addEventListener('click', closeMobileMenu);
+            
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', closeMobileMenu);
+            });
+            
+            // Back to top button
+            const backToTopBtn = document.querySelector('.back-to-top');
+            
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    backToTopBtn.classList.add('active');
+                } else {
+                    backToTopBtn.classList.remove('active');
+                }
+            });
+            
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // Form validation
+            const contactForm = document.getElementById('contact-form');
+            const newsletterForm = document.getElementById('newsletter-form');
+            
+            function validateEmail(email) {
+                const re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+                return re.test(String(email).toLowerCase());
+            }
+            
+            function showError(input, message) {
+                const formInput = input;
+                const errorElement = document.getElementById(`${input.id}-error`);
+                
+                formInput.classList.remove('success');
+                formInput.classList.add('error');
+                errorElement.textContent = message;
+                errorElement.classList.add('active');
+            }
+            
+            function showSuccess(input) {
+                const formInput = input;
+                const errorElement = document.getElementById(`${input.id}-error`);
+                
+                formInput.classList.remove('error');
+                formInput.classList.add('success');
+                errorElement.classList.remove('active');
+            }
+            
+            function validateField(input, rules) {
+                let isValid = true;
+                
+                for (let rule of rules) {
+                    if (rule.required && input.value.trim() === '') {
+                        showError(input, 'This field is required');
+                        isValid = false;
+                        break;
+                    }
+                    
+                    if (rule.type === 'email' && !validateEmail(input.value)) {
+                        showError(input, 'Please enter a valid email address');
+                        isValid = false;
+                        break;
+                    }
+                    
+                    if (rule.minLength && input.value.length < rule.minLength) {
+                        showError(input, `This field must be at least ${rule.minLength} characters`);
+                        isValid = false;
+                        break;
+                    }
+                }
+                
+                if (isValid) {
+                    showSuccess(input);
+                }
+                
+                return isValid;
+            }
+            
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                let isFormValid = true;
+                
+                // Validate name
+                const nameInput = document.getElementById('name');
+                isFormValid = validateField(nameInput, [
+                    { required: true },
+                    { minLength: 2 }
+                ]) && isFormValid;
+                
+                // Validate email
+                const emailInput = document.getElementById('email');
+                isFormValid = validateField(emailInput, [
+                    { required: true },
+                    { type: 'email' }
+                ]) && isFormValid;
+                
+                // Validate subject
+                const subjectInput = document.getElementById('subject');
+                isFormValid = validateField(subjectInput, [
+                    { required: true },
+                    { minLength: 5 }
+                ]) && isFormValid;
+                
+                // Validate message
+                const messageInput = document.getElementById('message');
+                isFormValid = validateField(messageInput, [
+                    { required: true },
+                    { minLength: 10 }
+                ]) && isFormValid;
+                
+                if (isFormValid) {
+                    // Simulate form submission
+                    const submitBtn = contactForm.querySelector('button[type="submit"]');
+                    const originalText = submitBtn.textContent;
+                    
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+                    submitBtn.disabled = true;
+                    
+                    setTimeout(() => {
+                        alert('Thank you for your message! We will get back to you soon.');
+                        contactForm.reset();
+                        
+                        // Reset all form inputs
+                        const formInputs = contactForm.querySelectorAll('.form-input');
+                        formInputs.forEach(input => {
+                            input.classList.remove('success');
+                        });
+                        
+                        submitBtn.textContent = originalText;
+                        submitBtn.disabled = false;
+                    }, 2000);
+                }
+            });
+            
+            newsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const emailInput = document.getElementById('newsletter-email');
+                const errorElement = document.getElementById('newsletter-error');
+                
+                if (emailInput.value.trim() === '') {
+                    errorElement.textContent = 'Please enter your email address';
+                    errorElement.classList.add('active');
+                    return;
+                }
+                
+                if (!validateEmail(emailInput.value)) {
+                    errorElement.textContent = 'Please enter a valid email address';
+                    errorElement.classList.add('active');
+                    return;
+                }
+                
+                errorElement.classList.remove('active');
+                
+                // Simulate newsletter subscription
+                const submitBtn = newsletterForm.querySelector('button[type="submit"]');
+                const originalHtml = submitBtn.innerHTML;
+                
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+                submitBtn.disabled = true;
+                
+                setTimeout(() => {
+                    alert('Thank you for subscribing to our newsletter!');
+                    newsletterForm.reset();
+                    submitBtn.innerHTML = originalHtml;
+                    submitBtn.disabled = false;
+                }, 1500);
+            });
+            
+            // Add smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        const headerHeight = document.querySelector('header').offsetHeight;
+                        const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+                        
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Add intersection observer for animations
+            const animateOnScroll = function() {
+                const elements = document.querySelectorAll('.card-hover, .testimonial-card');
+                
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.style.opacity = 1;
+                            entry.target.style.transform = 'translateY(0)';
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, {
+                    threshold: 0.1
+                });
+                
+                elements.forEach(element => {
+                    element.style.opacity = 0;
+                    element.style.transform = 'translateY(20px)';
+                    element.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    observer.observe(element);
+                });
+            };
+            
+            // Initialize animations
+            animateOnScroll();
+            
+            // Lazy loading for images
+            if ('IntersectionObserver' in window) {
+                const lazyImages = document.querySelectorAll('img');
+                
+                const imageObserver = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const img = entry.target;
+                            img.src = img.src;
+                            imageObserver.unobserve(img);
+                        }
+                    });
+                });
+                
+                lazyImages.forEach(img => {
+                    imageObserver.observe(img);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
